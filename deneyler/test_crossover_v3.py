@@ -1,4 +1,4 @@
-"""Crossover segmentor v3 hızlı test — yalnızca 20 orijinal video."""
+"""Crossover segmentor v3 hızlı test — yalnızca orijinal videolar."""
 import os, sys
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, project_root)

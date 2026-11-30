@@ -9,8 +9,8 @@ Etiketlerin anlamı (bkz. README "Problem Tanımı"):
     Ghost_Hit -> kafaya gerçek temas YOK
 
 Kullanım:
-    python degerlendir.py                    -> 20 orijinal video
-    python degerlendir.py --tumu             -> 120 videonun tamamı (çoğaltılmışlar dahil)
+    python degerlendir.py                    -> orijinal videolar
+    python degerlendir.py --tumu             -> tüm videolar (çoğaltılmışlar dahil)
     python degerlendir.py --not "adim 4"     -> sonuca bir açıklama notu ekler
 
 Çıktılar (output/reports/):
@@ -98,7 +98,7 @@ def last_history_row(scope: str) -> dict:
 def main():
     parser = argparse.ArgumentParser(description="Sistemin doğruluğunu ölçer.")
     parser.add_argument("--tumu", action="store_true",
-                        help="Çoğaltılmış videoları da dahil et (120 video).")
+                        help="Çoğaltılmış videoları da dahil et.")
     parser.add_argument("--not", dest="note", default="",
                         help="Bu çalıştırma için kısa bir açıklama (ör. 'adim 4').")
     args = parser.parse_args()
@@ -190,7 +190,7 @@ def main():
         print()
         print("  UYARI: Karar modeli bu videolarla eğitildi; yukarıdaki doğruluk iyimserdir.")
         print(f"  Dürüst doğruluk (egit.py, {v['yontem']}): "
-              f"orijinal 20 %{v['orijinal_20_dogruluk'] * 100:.0f}, tüm 120 %{v['tum_120_dogruluk'] * 100:.0f}")
+              f"orijinal %{v['orijinal_dogruluk'] * 100:.0f}, tümü %{v['tum_dogruluk'] * 100:.0f}")
 
     if previous:
         print(f"\n  Önceki çalıştırma ({previous['tarih']}, not: {previous.get('not') or '-'}): "

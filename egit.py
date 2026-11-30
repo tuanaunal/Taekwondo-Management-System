@@ -140,9 +140,9 @@ def report(rows: list, probs: np.ndarray, title: str):
     acc_a = (pred == y).mean()
     rh = orig & (y == 1)
     gh = orig & (y == 0)
-    print(f"  {title:44s} orijinal 20: {int((pred[orig] == y[orig]).sum())}/{orig.sum()} (%{acc_o * 100:.0f})"
+    print(f"  {title:44s} orijinal: {int((pred[orig] == y[orig]).sum())}/{orig.sum()} (%{acc_o * 100:.0f})"
           f"  [Real {int((pred[rh] == 1).sum())}/{rh.sum()}, Ghost {int((pred[gh] == 0).sum())}/{gh.sum()}]"
-          f"   tüm 120: %{acc_a * 100:.0f}")
+          f"   tümü: %{acc_a * 100:.0f}")
     return acc_o, acc_a
 
 
@@ -181,10 +181,9 @@ def main():
     loo_o, loo_a = results["Tüm ölçümler (+ ayak-baş mesafesi)"]
     model.update({
         "egitim_tarihi": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "egitim_video_sayisi": int(len(rows)),
         "dogrulama": {"yontem": "birini dışarıda bırakarak (klip + tüm kopyaları)",
-                      "orijinal_20_dogruluk": round(float(loo_o), 4),
-                      "tum_120_dogruluk": round(float(loo_a), 4)},
+                      "orijinal_dogruluk": round(float(loo_o), 4),
+                      "tum_dogruluk": round(float(loo_a), 4)},
     })
     os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
     with open(MODEL_PATH, "w", encoding="utf-8") as f:

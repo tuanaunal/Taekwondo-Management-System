@@ -29,8 +29,6 @@ output/logs/*.csv
 output/graphs/*.png
 output/reports/*.csv
 output/reports/eski/
-# Adimlar arasi dogruluk gecmisi GitHub'da gorunsun diye takip edilir
-!output/reports/degerlendirme_gecmisi.csv
 output/reports/*.txt
 
 # Video files (too large for git)

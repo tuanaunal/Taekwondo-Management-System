@@ -42,10 +42,9 @@
     }
   ],
   "egitim_tarihi": "2026-11-25 13:00",
-  "egitim_video_sayisi": 120,
   "dogrulama": {
     "yontem": "birini dışarıda bırakarak (klip + tüm kopyaları)",
-    "orijinal_20_dogruluk": 0.55,
-    "tum_120_dogruluk": 0.5417
+    "orijinal_dogruluk": 0.55,
+    "tum_dogruluk": 0.5417
   }
 }

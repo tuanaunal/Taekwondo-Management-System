@@ -38,7 +38,7 @@ for w1 in [1.0, 1.5, 2.0, 2.5]:
             gh_correct = len(df[(df['true_label'] == 'Ghost_Hit') & (df['ke'] <= threshold)])
             rh_correct = len(df[(df['true_label'] == 'Real_Hit') & (df['ke'] > threshold)])
             
-            total_acc = (gh_correct + rh_correct) / 120.0
+            total_acc = (gh_correct + rh_correct) / len(df)
             
             if total_acc > best_acc:
                 best_acc = total_acc
